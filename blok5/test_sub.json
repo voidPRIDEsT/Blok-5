@@ -1,0 +1,14 @@
+{
+  "email": "corp_web@skipass.ru",
+  "phone": "+79991112233",
+  "ownerName": "ООО Вектор",
+  "type": "CORPORATE",
+  "planName": "PREMIUM",
+  "tariff": "1day",
+  "basePrice": 1500.0,
+  "licensesCount": 5,
+  "balance": 50000.0,
+  "options": [
+    { "name": "4K Ultra HD", "price": 200.0 }
+  ]
+}

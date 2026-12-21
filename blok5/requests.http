@@ -1,0 +1,60 @@
+### 1. Создать подписку (201 Created)
+POST http://localhost:8080/api/subscriptions
+Content-Type: application/json
+
+{
+  "email": "corp_web@skipass.ru",
+  "phone": "+79991112233",
+  "ownerName": "ООО Вектор",
+  "type": "CORPORATE",
+  "planName": "PREMIUM",
+  "tariff": "1day",
+  "basePrice": 1500.0,
+  "licensesCount": 5,
+  "balance": 50000.0,
+  "options": [
+    { "name": "4K Ultra HD", "price": 200.0 }
+  ]
+}
+
+### 2. Получить все подписки (200 OK)
+GET http://localhost:8080/api/subscriptions
+
+### 3. VIP-клиенты (200 OK)
+GET http://localhost:8080/api/subscriptions/vip?min=1200
+
+### 4. Оплата существующего email (200 OK, письмо уходит в фоновом потоке)
+POST http://localhost:8080/api/billing/pay
+Content-Type: application/json
+
+{
+  "email": "corp_web@skipass.ru"
+}
+
+### 5. Оплата несуществующего email (404 Not Found)
+POST http://localhost:8080/api/billing/pay
+Content-Type: application/json
+
+{
+  "email": "fake@mail.com"
+}
+
+### 6. Пополнение баланса (200 OK)
+POST http://localhost:8080/api/billing/deposit
+Content-Type: application/json
+
+{
+  "email": "corp_web@skipass.ru",
+  "amount": 5000
+}
+
+### 7. Некорректные данные (400 Bad Request)
+POST http://localhost:8080/api/subscriptions
+Content-Type: application/json
+
+{
+  "email": "bad@skipass.ru",
+  "type": "UNKNOWN",
+  "ownerName": "Test",
+  "basePrice": 100
+}
